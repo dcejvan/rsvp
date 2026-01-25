@@ -1,0 +1,12 @@
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  margin: 24px 0;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 12px;
+  color: blue;
+  text-decoration: underline;
+}

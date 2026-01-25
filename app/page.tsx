@@ -1,9 +1,13 @@
 import Link from 'next/link'
-
+import RSVP from './components/rsvp'
 export default function Page() {
-  return(<h1>Hello, Next.js!</h1>
-    
 
+  return(
+    <div>
 
+    <RSVP/>
+      
+
+  </div>
   ) 
 }
