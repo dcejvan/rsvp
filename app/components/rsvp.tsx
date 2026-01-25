@@ -5,8 +5,8 @@ export default function RSVP() {
     const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
     function runRSVP(){
-        const value = textAreaRef.current?.value ?? "";
-        console.log("textarea value:", value);
+        const value: string = textAreaRef.current?.value ?? "";
+        let words: string[] = value.split(" ");
     }
   return (
     <header>
