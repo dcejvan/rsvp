@@ -2,7 +2,7 @@
   max-width:100%;
   margin: 0 auto;
   padding: 28px 18px 40px;
-  height: 50rem;
+  height: 100vh;
   display: flex;
   justify-content: baseline;
   align-items: center;
@@ -23,11 +23,11 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow);
-  width: 980px;
+   max-width: max(980px, 100%);
 }
 
 .textarea {
-  width: 100%;
+  /* width: 100%; */
   min-height: 140px;
   margin-top: 10px;
   padding: 12px 12px;
@@ -40,8 +40,8 @@
   resize: none;
   transition: 0.5s all;
   height:25rem;
-  width:980px;
-
+  width:60%;
+  max-width: max(980px, 100%);
 }
 
 .textarea:focus {
@@ -149,7 +149,7 @@
   flex: 1;
   max-width: 420px;
 
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(30px, 5vw, 64px);
   /* line-height: 1; */
 
   opacity: 0.9;
@@ -198,14 +198,176 @@
   position: relative;
   z-index: 1;
 
-  font-size: clamp(40px, 5vw, 64px);
+   font-size: clamp(30px, 5vw, 64px);
   color: var(--accent);
   background: var(--bg);
   padding-top: 2rem;
   padding-bottom: 2rem;
 
 }
-@media (max-width: 520px) {
+.wordCount{
+  width:100%;
+  text-align:left;
+  color:var(--muted);
+}
+/* footer */
+.footer{
+  margin-top: auto;
+  padding: 12px 0;
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom:4vh;
+  display:flex;
+  justify-content: right;
+}
+.footerButton{
+  appearance: none;
+  background: none;
+  color: var(--muted);
+  padding: 6px 10px;
+  text-align: center;
+  width: auto;
+  border-radius: 8px;
+  cursor: pointer;
+  border:none;
+  transition: all 0.25s;
+  font-size: 0.875rem;
+}
+.footerButton:hover {
+  background: var(--accent);
+  color: var(--panel2);
+  
+}
+/* Settings Modal */
+.settingsOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition:0.5s all;
+}
+
+.settingsOverlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(7px);
+  z-index: -1;
+   transition:0.5s all;
+}
+
+
+.settingsModal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  max-width: 400px;
+  width: 70%;
+}
+
+.settingsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.settingsHeader h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.closeButton {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.25s;
+}
+
+.closeButton:hover {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+.settingsContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.colorPickerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: left;
+}
+
+.colorPickerSection label {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+.colorPickerSection :global(.chrome-picker) {
+  background: var(--panel2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  font-family: "Zalando Sans Expanded", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto !important;
+}
+
+.colorPickerSection :global(.chrome-picker input) {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  font-family: "Zalando Sans Expanded", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto !important;
+}
+
+.colorPickerSection :global(.chrome-picker label) {
+  color: var(--text) !important;
+  font-family: "Zalando Sans Expanded", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto !important;
+}
+
+.restoreButton {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.restoreButton:hover {
+  background: var(--accent);
+  color: var(--panel2);
+  border-color: var(--accent);
+}
+
+@media (max-width: 720px) {
   .slider {
     width: 100%;
   }
@@ -214,4 +376,11 @@
     margin-left: 0;
     justify-content: space-between;
   }
+  .textarea{
+    width: 95% !important;
+  }
+  .settingsModal {
+    max-width: 90vw;
+  }
 }
+

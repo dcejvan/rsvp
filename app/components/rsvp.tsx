@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./rsvp.module.css";
 import { Zalando_Sans_Expanded } from "next/font/google";
-
+import {ChromePicker, SliderPicker} from 'react-color';
 const zalando = Zalando_Sans_Expanded({
   subsets: ["latin"],
   weight: ["400", "700"],
@@ -14,16 +14,35 @@ export default function RSVP() {
   const leftSideRef = useRef<HTMLDivElement | null>(null);
   const middleRef = useRef<HTMLDivElement | null>(null);
   const rightSideRef = useRef<HTMLDivElement | null>(null);
-
+  const currentIndexRef = useRef(0);
   const [isSettingText, setIsSettingText] = useState(true);
   const [wpm, setWpm] = useState<number>(300);
   const [text, setText] = useState("");
   const [isRunning, setIsRunning] = useState(false);
   const cancelRef = useRef(false);
+  const wpmRef = useRef(300);
+  const[words, setWords] = useState<string[]>([]);
+  const [showSettings, setShowSettings] = useState(false);
+  const [accentColor, setAccentColor] = useState("#e11d48");
 
   useEffect(() => {
     renderWord(text.split(" ")[0]);
   }, [isSettingText]);
+ 
+  useEffect(() => {
+    wpmRef.current = wpm;
+  }, [wpm]);
+
+  useEffect(() => {
+    const savedColor = localStorage.getItem('accentColor');
+    if (savedColor) {
+      setAccentColor(savedColor);
+    }
+  }, []);
+  useEffect(() => {
+  document.documentElement.style.setProperty('--accent', accentColor);
+    localStorage.setItem('accentColor', accentColor);
+  }, [accentColor]);
  
   function determineMiddleIndex(word: string): number {
     const len = word.length;
@@ -44,35 +63,58 @@ export default function RSVP() {
     if (rightSideRef.current) rightSideRef.current.textContent = right;
   }
 
+  function containsPunctuation(inputString: string): boolean {
+    const regex = /[,\.;:]/;
+    return regex.test(inputString);
+  }
   function sleep(ms: number) {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
   }
 
-  async function runRSVP() {
-    if (isRunning) return;
-
-    cancelRef.current = false;
-    setIsRunning(true);
-
-    try {
-      const value: string = text;
-      const words: string[] = value.split(/\s+/).filter(Boolean);
-
-      const msPerWord = 60000 / Math.max(1, wpm);
-
-      for (const word of words) {
-        if (cancelRef.current) break;
-        renderWord(word);
-        await sleep(msPerWord);
-      }
-    } finally {
-      setIsRunning(false);
-    }
+async function runRSVP() {
+  if (isRunning) {
+    cancelRef.current = true;
+    setIsRunning(false);
+    return;
   }
+
+  cancelRef.current = false;
+  setIsRunning(true);
+
+  try {
+   if (currentIndexRef.current === 0) {
+      const value: string = text;
+      const newWords = value.split(/\s+/).filter(Boolean);
+      setWords(newWords);
+    }
+    
+    const wordsToUse = currentIndexRef.current === 0 
+      ? text.split(/\s+/).filter(Boolean)
+      : words;
+    
+    for (let i = currentIndexRef.current; i < wordsToUse.length; i++) {
+      if (cancelRef.current) {
+        currentIndexRef.current = i; // Save position
+        break;
+      }
+      
+      const msPerWord = 60000 / Math.max(1, wpmRef.current);
+      renderWord(wordsToUse[i]);
+      await sleep(msPerWord);
+      
+      if (i === wordsToUse.length - 1) {
+        currentIndexRef.current = 0;
+      }
+    }
+  } finally {
+    setIsRunning(false);
+  }
+}
 
   function stopRSVP() {
     cancelRef.current = true;
     setIsRunning(false);
+    currentIndexRef.current = 0;
   }
   
   // stop playback if component unmounts
@@ -97,6 +139,7 @@ export default function RSVP() {
      
      {!isSettingText &&(
       <>
+      <div className={styles.wordCount}>{words.length} words</div>
        <div className={styles.textDisplay}>
         <div ref={leftSideRef} className={styles.left} id="left-side"></div>
         <div className={styles.pivot} aria-hidden="true">
@@ -108,10 +151,10 @@ export default function RSVP() {
       <div className={styles.controls}>
         <button
           onClick={runRSVP}
-          disabled={isRunning}
+          // disabled={isRunning}
           className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`}
         >
-          Run
+          {isRunning ? "Pause" : "Run"}
         </button>
 
         <button
@@ -119,7 +162,7 @@ export default function RSVP() {
           disabled={!isRunning}
           className={`${styles.button} ${zalando.className}`}
         >
-          Stop
+          Restart
         </button>
         <button
           onClick={()=> setIsSettingText(true)}
@@ -145,7 +188,35 @@ export default function RSVP() {
        
      )}
       
-      
+      <div className={styles["footer"]}> <button className={`${styles.footerButton} ${zalando.className}`} onClick={() => setShowSettings(true)}>settings</button></div>
+
+      {showSettings && (
+        <div className={styles.settingsOverlay} onClick={() => setShowSettings(false)}>
+          <div className={styles.settingsModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.settingsHeader}>
+              <h2 className={zalando.className}>Settings</h2>
+              <button className={styles.closeButton} onClick={() => setShowSettings(false)}>✕</button>
+            </div>
+            
+            <div className={styles.settingsContent}>
+              <div className={styles.colorPickerSection}>
+                <label className={zalando.className}>Accent Color</label>
+                <ChromePicker 
+                  color={accentColor} 
+                  onChange={(color) => setAccentColor(color.hex)}
+                  disableAlpha={true}
+                />
+                <button 
+                  className={`${styles.restoreButton} ${zalando.className}`}
+                  onClick={() => setAccentColor("#e11d48")}
+                >
+                  Restore Default
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

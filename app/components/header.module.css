@@ -5,7 +5,13 @@
   justify-content: center;
   align-items: center;
   gap:1rem;
+    margin-top: 1rem;
 
+}
+
+.decoration-header-title{
+    margin:0;
+  
 }
 .decoration-header-box{
     width:1.5rem;
@@ -14,7 +20,9 @@
     border-radius: 0.2rem;
     /* transform: rotateZ(45deg); */
 }
-
+.decoration-header-box h1{
+    margin:0;
+}
 .header-container{
     display:flex;
     flex-direction: column;
@@ -29,4 +37,5 @@
     align-items: center;
     text-align: center;
     color: var(--muted);
+    margin-top:0.25rem;
 }
