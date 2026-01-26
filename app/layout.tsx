@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pageflow - RSVP Speed Reader",
     description: "A modern RSVP speed reading application to improve your reading efficiency.",
-    url: "https://pageflow-six.vercel.app/", // Replace with your actual domain
+    url: "https://pageflow-six.vercel.app/", 
     siteName: "Pageflow",
     type: "website",
     images: [
       {
-        url: "'../public/pageflow.png'",
+        url: "../public/pageflow.png",
         width: 1200,
         height: 630,
         alt: "Pageflow RSVP Reader",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pageflow - RSVP Speed Reading Tool",
     description: "Improve your reading speed with Pageflow's RSVP technology.",
-    images: ['../public/pageflow.png'],
+    images: ["../public/pageflow.png"],
   },
 };
 export default function RootLayout({
@@ -58,12 +58,10 @@ export default function RootLayout({
       
       <body className={zalando.className}>
         <nav>
-          {/* Prefetched when the link is hovered or enters the viewport */}
-          <Header/>
-         
+        <Header/>
         </nav>
         {children}
-        <GoogleAnalytics gaId="G-XXXXXXXXXX" />
+        <GoogleAnalytics gaId="G-3KRVMQZNG9" />
       </body>
     </html>
   )
