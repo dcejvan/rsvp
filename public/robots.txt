@@ -1,0 +1,5 @@
+<!-- filepath: c:\Users\Cejva\Desktop\github-projects\RSVP\public\robots.txt -->
+User-agent: *
+Allow: /
+
+Sitemap: https://pageflow-six.vercel.app/sitemap.xml

@@ -24,7 +24,7 @@ export default function RSVP() {
   const[words, setWords] = useState<string[]>([]);
   const [showSettings, setShowSettings] = useState(false);
   const [accentColor, setAccentColor] = useState("#e11d48");
-
+  const placeholderText = "Pageflow is a modern RSVP (Rapid Serial Visual Presentation) reader. Enter your text here and click 'Begin' to start reading.";
   useEffect(() => {
     renderWord(text.split(" ")[0]);
   }, [isSettingText]);
@@ -83,15 +83,15 @@ async function runRSVP() {
 
   try {
    if (currentIndexRef.current === 0) {
-      const value: string = text;
+      const value: string = text.trim() || placeholderText;
       const newWords = value.split(/\s+/).filter(Boolean);
       setWords(newWords);
     }
     
     const wordsToUse = currentIndexRef.current === 0 
-      ? text.split(/\s+/).filter(Boolean)
+      ? (text.trim() || placeholderText).split(/\s+/).filter(Boolean)
       : words;
-    
+      
     for (let i = currentIndexRef.current; i < wordsToUse.length; i++) {
       if (cancelRef.current) {
         currentIndexRef.current = i; // Save position
@@ -99,8 +99,12 @@ async function runRSVP() {
       }
       
       const msPerWord = 60000 / Math.max(1, wpmRef.current);
+      const delay = containsPunctuation(wordsToUse[i]) 
+      ? msPerWord * 1.5 
+      : msPerWord;
+      
       renderWord(wordsToUse[i]);
-      await sleep(msPerWord);
+      await sleep(delay);
       
       if (i === wordsToUse.length - 1) {
         currentIndexRef.current = 0;
@@ -128,7 +132,7 @@ async function runRSVP() {
       <div className={styles.container}>
       {isSettingText &&(
         <>
-             <textarea ref={textAreaRef} value={text} onChange={(e) => setText(e.target.value)} placeholder="Enter your text here..." className={`${styles.textarea} ${zalando.className}`} />
+             <textarea ref={textAreaRef} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholderText} className={`${styles.textarea} ${zalando.className}`} />
           <div className={styles.controls}>
             <button className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`} onClick={()=> setIsSettingText(false)}>Begin</button>
           </div>

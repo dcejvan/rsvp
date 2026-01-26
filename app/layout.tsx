@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "../public/pageflow.png",
+        url: "https://pageflow-six.vercel.app/pageflow.png",
         width: 1200,
         height: 630,
         alt: "Pageflow RSVP Reader",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Pageflow - RSVP Speed Reading Tool",
     description: "Improve your reading speed with Pageflow's RSVP technology.",
-    images: ["../public/pageflow.png"],
+    images: ["https://pageflow-six.vercel.app/pageflow.png"],
   },
 };
 export default function RootLayout({
