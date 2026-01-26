@@ -22,14 +22,23 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pageflow - RSVP Speed Reader",
     description: "A modern RSVP speed reading application to improve your reading efficiency.",
-    url: "https://yoursite.com", // Replace with your actual domain
+    url: "https://pageflow-six.vercel.app/", // Replace with your actual domain
     siteName: "Pageflow",
     type: "website",
+    images: [
+      {
+        url: "'../public/pageflow.png'",
+        width: 1200,
+        height: 630,
+        alt: "Pageflow RSVP Reader",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Pageflow - RSVP Speed Reading Tool",
     description: "Improve your reading speed with Pageflow's RSVP technology.",
+    images: ['../public/pageflow.png'],
   },
 };
 export default function RootLayout({
@@ -42,7 +51,7 @@ export default function RootLayout({
       <head>
          <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0b0f14" />
-        <link rel="canonical" href="https://yoursite.com" />
+        <link rel="canonical" href="https://pageflow-six.vercel.app/" />
   
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
      </head>
