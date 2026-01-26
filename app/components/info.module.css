@@ -91,3 +91,89 @@
     cursor: pointer;
 }
 
+@media (max-width: 950px) {
+  .infoContainer {
+    flex-direction: column;
+    padding-bottom: 1.5rem;
+  }
+
+  .header-text-container {
+    margin-left: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .decoration-header-title {
+    font-size: 2rem;
+  }
+
+
+
+  .textContent {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    height: auto;
+  }
+
+  .textBlock {
+    width: 100%;
+  }
+
+  .info-right-side {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0 1.5rem;
+    justify-content: left;
+  }
+
+  .decoration-container {
+    justify-content: left;
+  }
+
+  .icons {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .discord-icon {
+    font-size: 1.8rem;
+  }
+  .infoContainer{
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-text-container {
+    flex-direction: row;
+    gap: 0.5rem;
+
+    margin-top: 3rem;
+  }
+
+  .decoration-header-title {
+    font-size: 1.5rem;
+  }
+
+
+
+  .textContent {
+    margin-left: 1rem;
+    margin-right: 1rem;
+    font-size: 0.85rem;
+    width:95%;
+  }
+
+  .decoration-container {
+    gap: 0.5rem;
+    justify-content: left;
+  }
+
+  .discord-icon {
+    font-size: 1.5rem;
+  }
+
+  .icons {
+    gap: 1rem;
+  }
+}
