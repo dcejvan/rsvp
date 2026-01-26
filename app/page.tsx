@@ -4,10 +4,7 @@ export default function Page() {
 
   return(
     <div>
-
     <RSVP/>
-      
-
   </div>
   ) 
 }

@@ -1,12 +1,32 @@
-.title {
-  font-size: 40px;
-  font-weight: 700;
-  margin: 24px 0;
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+:root {
+  /* Accent can be changed later by the user */
+  --accent: #e11d48;
+
+  /* Dark scheme */
+  --bg: #0b0f14;
+  --panel: #0f1621;
+  --panel-2: #121c29;
+
+  --text: #e6edf3;
+  --muted: #9aa4b2;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.link {
-  display: inline-block;
-  margin-top: 12px;
-  color: blue;
-  text-decoration: underline;
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Zalando Sans Expanded", sans-serif;
+}
+
+a {
+  color: var(--accent);
 }

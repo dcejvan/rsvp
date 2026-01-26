@@ -1,0 +1,162 @@
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+
+  padding: 12px 12px;
+  margin-top: 14px;
+
+  /* background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 85%, transparent), var(--panel)); */
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+
+  margin-top: 10px;
+  padding: 12px 12px;
+
+  color: var(--text);
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  overflow: scroll;
+  resize: none;
+}
+
+.textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel2) 92%, black);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.button:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.buttonPrimary {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 22%, var(--panel2)),
+    color-mix(in srgb, var(--accent) 10%, var(--panel))
+  );
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wpm {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.wpm strong {
+  color: var(--text);
+}
+
+.slider {
+  width: 220px;
+  accent-color: var(--accent); /* works in modern browsers */
+}
+
+/* Better-looking slider (Chromium/Edge) */
+.slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel2) 80%, black);
+  border: 1px solid var(--border);
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid color-mix(in srgb, var(--accent) 30%, white);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* RSVP word display: centered */
+.textDisplay {
+  margin-top: 18px;
+  padding: 22px 16px;
+
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  
+
+  /* background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+  border: 1px solid var(--border);
+  border-radius: 16px; */
+}
+
+.left,
+.right {
+  flex: 1;
+  max-width: 360px;
+  opacity: 0.9;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 4rem;
+}
+
+.left {
+  text-align: right;
+}
+
+.middle {
+  font-size: 4rem;
+  flex: 0 0 auto;
+  color: var(--accent);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (max-width: 520px) {
+  .slider {
+    width: 100%;
+  }
+  .wpm {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}

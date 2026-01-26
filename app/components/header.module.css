@@ -1,0 +1,16 @@
+.header-text-container{
+  font-size:1rem;
+  display:flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap:1rem;
+  margin-left: 2rem;
+}
+.decoration-header-box{
+    width:1.5rem;
+    height:1.5rem;
+    background-color: var(--accent);
+    border-radius: 0.2rem;
+    /* transform: rotateZ(45deg); */
+}
