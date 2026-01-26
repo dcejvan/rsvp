@@ -9,7 +9,8 @@ export default function Header() {
           <div className={styles["decoration-header-box"]}></div>
       </div>
     
-      <Link href="/about">About</Link>
+      {/* <<Link href="/about">About</Link>> */}
+      <div className={styles["website-description"]}>A modern RSVP Reader</div>
     </header>
   );
 }

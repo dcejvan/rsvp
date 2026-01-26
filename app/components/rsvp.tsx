@@ -2,6 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./rsvp.module.css";
+import { Zalando_Sans_Expanded } from "next/font/google";
+
+const zalando = Zalando_Sans_Expanded({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
 export default function RSVP() {
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const leftSideRef = useRef<HTMLDivElement | null>(null);
@@ -10,12 +17,13 @@ export default function RSVP() {
 
   const [isSettingText, setIsSettingText] = useState(true);
   const [wpm, setWpm] = useState<number>(300);
+  const [text, setText] = useState("");
   const [isRunning, setIsRunning] = useState(false);
   const cancelRef = useRef(false);
 
   useEffect(() => {
-    renderWord("RSVP");
-  }, []);
+    renderWord(text.split(" ")[0]);
+  }, [isSettingText]);
  
   function determineMiddleIndex(word: string): number {
     const len = word.length;
@@ -47,7 +55,7 @@ export default function RSVP() {
     setIsRunning(true);
 
     try {
-      const value: string = textAreaRef.current?.value ?? "";
+      const value: string = text;
       const words: string[] = value.split(/\s+/).filter(Boolean);
 
       const msPerWord = 60000 / Math.max(1, wpm);
@@ -76,21 +84,32 @@ export default function RSVP() {
 
   return (
       <div className={styles.container}>
-      <textarea ref={textAreaRef} className={styles.textarea} />
+      {isSettingText &&(
+        <>
+             <textarea ref={textAreaRef} value={text} onChange={(e) => setText(e.target.value)} placeholder="Enter your text here..." className={`${styles.textarea} ${zalando.className}`} />
+          <div className={styles.controls}>
+            <button className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`} onClick={()=> setIsSettingText(false)}>Begin</button>
+          </div>
+        </>
+    
 
-      
-
-      <div className={styles.textDisplay}>
+      )}
+     
+     {!isSettingText &&(
+      <>
+       <div className={styles.textDisplay}>
         <div ref={leftSideRef} className={styles.left} id="left-side"></div>
-        <div ref={middleRef} className={styles.middle} id="middle"></div>
+        <div className={styles.pivot} aria-hidden="true">
+          <div ref={middleRef} className={styles.middle} id="middle"></div>
+        </div>
         <div ref={rightSideRef} className={styles.right} id="right-side"></div>
       </div>
-
+      
       <div className={styles.controls}>
         <button
           onClick={runRSVP}
           disabled={isRunning}
-          className={`${styles.button} ${styles.buttonPrimary}`}
+          className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`}
         >
           Run
         </button>
@@ -98,9 +117,15 @@ export default function RSVP() {
         <button
           onClick={stopRSVP}
           disabled={!isRunning}
-          className={styles.button}
+          className={`${styles.button} ${zalando.className}`}
         >
           Stop
+        </button>
+        <button
+          onClick={()=> setIsSettingText(true)}
+          className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`}
+        >
+          New Text
         </button>
 
         <label className={styles.wpm}>
@@ -116,6 +141,11 @@ export default function RSVP() {
           />
         </label>
       </div>
+      </>
+       
+     )}
+      
+      
     </div>
   );
 }
