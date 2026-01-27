@@ -34,7 +34,7 @@ export default function RSVP() {
     return `${mins}m ${secs}s`;
   }
 
-  const placeholderText = "Pageflow is a modern RSVP (Rapid Serial Visual Presentation) reader. Enter your text here and click 'Begin' to start reading.";
+  const placeholderText = "readRSVP is a modern RSVP (Rapid Serial Visual Presentation) reader. Enter your text here and click 'Begin' to start reading. Customize your accent appearance in the bottom right corner 'settings.' Bookmark this page for easy access!";
   useEffect(() => {
     renderWord(text.split(" ")[0]);
   }, [isSettingText]);

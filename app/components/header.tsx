@@ -5,7 +5,7 @@ export default function Header() {
     <header className={styles["header-container"]}>
       <div className={styles["header-text-container"]}>
           <div className={styles["decoration-header-box"]}></div>
-          <h1 className={styles["decoration-header-title"]}>Pageflow</h1>
+          <h1 className={styles["decoration-header-title"]}>readRSVP</h1>
           <div className={styles["decoration-header-box"]}></div>
       </div>
     

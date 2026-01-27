@@ -15,30 +15,30 @@ const zalando = Zalando_Sans_Expanded({
   display: "swap",
 });
 export const metadata: Metadata = {
-  title: "Pageflow - RSVP Speed Reading Tool",
-  description: "Pageflow is a modern RSVP (Rapid Serial Visual Presentation) speed reading application. Improve your reading speed with customizable WPM settings and a clean, intuitive interface.",
+  title: "readRSVP - RSVP Speed Reading Tool",
+  description: "readRSVP is a modern RSVP (Rapid Serial Visual Presentation) speed reading application. Improve your reading speed with customizable WPM settings and a clean, intuitive interface.",
   keywords: ["speed reading", "RSVP", "reading app", "WPM", "rapid serial visual presentation"],
   authors: [{ name: "Dennis Cejvan" }],
   openGraph: {
-    title: "Pageflow - RSVP Speed Reader",
+    title: "readRSVP - RSVP Speed Reader",
     description: "A modern RSVP speed reading application to improve your reading efficiency.",
-    url: "https://pageflow-six.vercel.app/", 
-    siteName: "Pageflow",
+    url: "https://readrsvp.com/", 
+    siteName: "readRSVP",
     type: "website",
     images: [
       {
-        url: "https://pageflow-six.vercel.app/pageflow.png",
+        url: "https://readrsvp.com/readRSVP.png",
         width: 1200,
         height: 630,
-        alt: "Pageflow RSVP Reader",
+        alt: "readRSVP RSVP Reader",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pageflow - RSVP Speed Reading Tool",
-    description: "Improve your reading speed with Pageflow's RSVP technology.",
-    images: ["https://pageflow-six.vercel.app/pageflow.png"],
+    title: "readRSVP - RSVP Speed Reading Tool",
+    description: "Improve your reading speed with readRSVP's RSVP technology.",
+    images: ["https://readrsvp.com/readRSVP.png"],
   },
 };
 export default function RootLayout({
@@ -51,7 +51,7 @@ export default function RootLayout({
       <head>
          <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0b0f14" />
-        <link rel="canonical" href="https://pageflow-six.vercel.app/" />
+        <link rel="canonical" href="https://readrsvp.com/" />
   
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
      </head>

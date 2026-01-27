@@ -8,7 +8,7 @@ export default function Info() {
                 <div className={styles["info-left-side"]}>
                     <div className={styles["header-text-container"]}>
                         <div className={styles["decoration-header-box"]}></div>
-                        <h1 className={styles["decoration-header-title"]}>Pageflow</h1>
+                        <h1 className={styles["decoration-header-title"]}>readRSVP</h1>
                         <div className={styles["decoration-header-box"]}></div>
                     </div>
                     <div className={styles.textContent}>
