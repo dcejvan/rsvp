@@ -14,7 +14,7 @@ export default function Info() {
                     <div className={styles.textContent}>
                         <div className={styles.textBlock}>
                             <p className={styles.paragraph}>
-                            ..is a simple reading application that uses the RSVP (Rapid Serial Visual Presentation) technique. i got inspired by this video, and wanted to create a version i could use.
+                            ..is a simple reading application that uses the RSVP (Rapid Serial Visual Presentation) technique. i got inspired by <a href="https://youtu.be/NdKcDPBQ-Lw?si=u1JbjDChzS9A506P" target="_blank" rel="noopener noreferrer" className={styles["accentt"]}>this video</a>, and wanted to create a version i could use.
                             </p>
                             <p className={styles.paragraph}>
                             easily change how fast you would like to read using the Words Per Minute (WPM) slider. if you don't wish to use your mouse, use your arrow keys to change your speed, and your space bar to pause and resume reading. customize how you want Pageflow to look by accessing the settings!
