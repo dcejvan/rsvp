@@ -160,6 +160,11 @@ export default function RSVP() {
           e.preventDefault();
           setWpm((prev) => Math.max(prev - 25, 60));
           break;
+        case 'r':
+        case 'R':
+          e.preventDefault();
+          stopRSVP();
+          break;
         case ' ':
         case 'Space':
         case 'Spacebar':
@@ -249,6 +254,11 @@ export default function RSVP() {
            pause/resume
           <i className={`fa-solid fa-keyboard ${styles.arrowKey}`}></i>
            space bar
+        </div>
+        <div className={styles.arrowKeys}>
+           restart
+          <b className={` ${styles.arrowKey}`}>R</b>
+            key
         </div>
 
         <div className={styles.spaceBar}>
