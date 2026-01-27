@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback} from "react";
 import styles from "./rsvp.module.css";
 import { Zalando_Sans_Expanded } from "next/font/google";
 import {ChromePicker, SliderPicker} from 'react-color';
@@ -14,7 +14,9 @@ export default function RSVP() {
   const leftSideRef = useRef<HTMLDivElement | null>(null);
   const middleRef = useRef<HTMLDivElement | null>(null);
   const rightSideRef = useRef<HTMLDivElement | null>(null);
+  const isRunningRef = useRef(false);
   const currentIndexRef = useRef(0);
+  const shouldResetRef = useRef(false); 
   const [isSettingText, setIsSettingText] = useState(true);
   const [wpm, setWpm] = useState<number>(300);
   const [text, setText] = useState("");
@@ -24,6 +26,7 @@ export default function RSVP() {
   const[words, setWords] = useState<string[]>([]);
   const [showSettings, setShowSettings] = useState(false);
   const [accentColor, setAccentColor] = useState("#e11d48");
+
   const placeholderText = "Pageflow is a modern RSVP (Rapid Serial Visual Presentation) reader. Enter your text here and click 'Begin' to start reading.";
   useEffect(() => {
     renderWord(text.split(" ")[0]);
@@ -33,6 +36,9 @@ export default function RSVP() {
     wpmRef.current = wpm;
   }, [wpm]);
 
+  useEffect(() => {
+    isRunningRef.current = isRunning;
+  }, [isRunning]);
   useEffect(() => {
     const savedColor = localStorage.getItem('accentColor');
     if (savedColor) {
@@ -71,54 +77,67 @@ export default function RSVP() {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
   }
 
-async function runRSVP() {
-  if (isRunning) {
-    cancelRef.current = true;
-    setIsRunning(false);
-    return;
-  }
-
-  cancelRef.current = false;
-  setIsRunning(true);
-
-  try {
-   if (currentIndexRef.current === 0) {
-      const value: string = text.trim() || placeholderText;
-      const newWords = value.split(/\s+/).filter(Boolean);
-      setWords(newWords);
+  const runRSVP = useCallback(async () => {
+    if (isRunningRef.current) {
+      cancelRef.current = true;
+      isRunningRef.current = false;
+      setIsRunning(false);
+      return;
     }
-    
-    const wordsToUse = currentIndexRef.current === 0 
-      ? (text.trim() || placeholderText).split(/\s+/).filter(Boolean)
-      : words;
-      
-    for (let i = currentIndexRef.current; i < wordsToUse.length; i++) {
-      if (cancelRef.current) {
-        currentIndexRef.current = i; // Save position
-        break;
-      }
-      
-      const msPerWord = 60000 / Math.max(1, wpmRef.current);
-      const delay = containsPunctuation(wordsToUse[i]) 
-      ? msPerWord * 1.5 
-      : msPerWord;
-      
-      renderWord(wordsToUse[i]);
-      await sleep(delay);
-      
-      if (i === wordsToUse.length - 1) {
-        currentIndexRef.current = 0;
-      }
-    }
-  } finally {
-    setIsRunning(false);
-  }
-}
 
+    cancelRef.current = false;
+    isRunningRef.current = true;
+    setIsRunning(true);
+
+    try {
+      if (currentIndexRef.current === 0) {
+        const value: string = text.trim() || placeholderText;
+        const newWords = value.split(/\s+/).filter(Boolean);
+        setWords(newWords);
+      }
+
+      const wordsToUse =
+        currentIndexRef.current === 0
+          ? (text.trim() || placeholderText).split(/\s+/).filter(Boolean)
+          : words;
+
+      for (let i = currentIndexRef.current; i < wordsToUse.length; i++) {
+        if (cancelRef.current) {
+          currentIndexRef.current = shouldResetRef.current ? 0 : i;
+          break;
+        }
+
+        const msPerWord = 60000 / Math.max(1, wpmRef.current);
+        const delay = containsPunctuation(wordsToUse[i]) ? msPerWord * 1.5 : msPerWord;
+
+        renderWord(wordsToUse[i]);
+        await sleep(delay);
+
+        if (i === wordsToUse.length - 1) {
+          currentIndexRef.current = 0;
+        }
+      }
+    } finally {
+      shouldResetRef.current = false; 
+      cancelRef.current = false;
+      isRunningRef.current = false;
+      setIsRunning(false);
+    }
+  }, [text, placeholderText, words]);
+
+  const runRSVPRef = useRef(runRSVP);
+    useEffect(() => {
+    runRSVPRef.current = runRSVP;
+  }, [runRSVP]);
   function stopRSVP() {
+    shouldResetRef.current = true;      // mark restart intent
     cancelRef.current = true;
+    isRunningRef.current = false;
     setIsRunning(false);
     currentIndexRef.current = 0;
+
+    const first = (text.trim() || placeholderText).split(/\s+/).filter(Boolean)[0] ?? "";
+    if (first) renderWord(first);
   }
   
   // stop playback if component unmounts
@@ -126,6 +145,35 @@ async function runRSVP() {
     return () => {
       cancelRef.current = true;
     };
+  }, []);
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)) return;
+
+      switch (e.key) {
+        case 'ArrowUp':
+          e.preventDefault();
+          setWpm((prev) => Math.min(prev + 25, 1200));
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          setWpm((prev) => Math.max(prev - 25, 60));
+          break;
+        case ' ':
+        case 'Space':
+        case 'Spacebar':
+          if (e.repeat) return; 
+          e.preventDefault();
+          runRSVPRef.current?.();
+          break;
+        default:
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyPress, { capture: true });
+    return () => window.removeEventListener('keydown', handleKeyPress, { capture: true } as any);
   }, []);
 
   return (
@@ -154,6 +202,7 @@ async function runRSVP() {
       
       <div className={styles.controls}>
         <button
+          onMouseDown={(e) => e.preventDefault()}
           onClick={runRSVP}
           // disabled={isRunning}
           className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`}
@@ -162,6 +211,7 @@ async function runRSVP() {
         </button>
 
         <button
+          onMouseDown={(e) => e.preventDefault()}
           onClick={stopRSVP}
           disabled={!isRunning}
           className={`${styles.button} ${zalando.className}`}
@@ -181,13 +231,30 @@ async function runRSVP() {
             className={styles.slider}
             type="range"
             min={60}
-            max={1000}
+            max={1200}
             step={10}
             value={wpm}
             onChange={(e) => setWpm(Number(e.target.value))}
           />
         </label>
       </div>
+   
+        <div className={styles.controlDisplay}>
+        <div className={styles.arrowKeys}>
+           <i className={`fa-solid fa-plus-minus ${styles.plusMinus}`}></i> 25 wpm
+          <i className={`fa-solid fa-sort ${styles.arrowKey}`}></i>
+           arrow keys
+        </div>
+        <div className={styles.arrowKeys}>
+           pause/resume
+          <i className={`fa-solid fa-keyboard ${styles.arrowKey}`}></i>
+           space bar
+        </div>
+
+        <div className={styles.spaceBar}>
+
+        </div>
+        </div>
       </>
        
      )}

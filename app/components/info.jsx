@@ -39,8 +39,8 @@ export default function Info() {
                             </p>
                         </div>
                         <div className={styles["icons"]}>
-                            <a href="discord.com"><i className={`fa-brands fa-discord ${styles["discord-icon"]}`}></i></a>
-                            <a href="https://github.com/dcejvan/rsvp"><i className={`fa-brands fa-square-github ${styles["discord-icon"]}`}></i></a>
+                            <a href=""><i className={`fa-brands fa-discord ${styles["discord-icon"]}`}></i></a>
+                            <a href="https://github.com/dcejvan/rsvp" target="_blank" rel="noopener noreferrer"><i className={`fa-brands fa-square-github ${styles["discord-icon"]}`}></i></a>
                         </div>
                     </div>
                 </div>
