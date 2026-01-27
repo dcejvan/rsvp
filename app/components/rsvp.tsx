@@ -26,6 +26,13 @@ export default function RSVP() {
   const[words, setWords] = useState<string[]>([]);
   const [showSettings, setShowSettings] = useState(false);
   const [accentColor, setAccentColor] = useState("#e11d48");
+  const[formattedTime, setFormattedTime] = useState("0s");
+  function formatTime(seconds: number): string {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    if (mins === 0) return `${secs}s`;
+    return `${mins}m ${secs}s`;
+  }
 
   const placeholderText = "Pageflow is a modern RSVP (Rapid Serial Visual Presentation) reader. Enter your text here and click 'Begin' to start reading.";
   useEffect(() => {
@@ -34,7 +41,13 @@ export default function RSVP() {
  
   useEffect(() => {
     wpmRef.current = wpm;
+    const timeInSeconds = (words.length / wpm) * 60;
+    setFormattedTime(formatTime(timeInSeconds));
   }, [wpm]);
+  useEffect(() => {
+    const timeInSeconds = (words.length / wpm) * 60;
+    setFormattedTime(formatTime(timeInSeconds));
+  },[words]);
 
   useEffect(() => {
     isRunningRef.current = isRunning;
@@ -187,7 +200,11 @@ export default function RSVP() {
         <>
              <textarea ref={textAreaRef} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholderText} className={`${styles.textarea} ${zalando.className}`} />
           <div className={styles.controls}>
-            <button className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`} onClick={()=> setIsSettingText(false)}>Begin</button>
+            <button className={`${styles.button} ${styles.buttonPrimary} ${zalando.className}`} onClick={() => {
+  setIsSettingText(false);
+  const timeInSeconds = (words.length / wpm) * 60;
+  setFormattedTime(formatTime(timeInSeconds));
+}}>Begin</button>
           </div>
         </>
     
@@ -196,7 +213,7 @@ export default function RSVP() {
      
      {!isSettingText &&(
       <>
-      <div className={styles.wordCount}>{words.length} words</div>
+      <div className={styles.wordCount}>{words.length} words ({formattedTime})</div>
        <div className={styles.textDisplay}>
         <div ref={leftSideRef} className={styles.left} id="left-side"></div>
         <div className={styles.pivot} aria-hidden="true">
